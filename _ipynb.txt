@@ -1,0 +1,61 @@
+# Solavise - Women in Data Science
+# Author: Dianecarol
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression, LinearRegression
+from sklearn.metrics import accuracy_score, mean_absolute_error, r2_score
+
+# ========= PART A: Lotion Classification (80% accuracy) =========
+# customers.csv
+df_customers = pd.read_csv('customers.csv')
+print(df_customers.head())
+
+X_A = df_customers[['visits_per_month', 'avg_time_spent']]
+y_A = df_customers['bought_lotion']
+
+X_train_A, X_test_A, y_train_A, y_test_A = train_test_split(X_A, y_A, test_size=10, random_state=42)
+
+# 1 feature = 70%
+model_1 = LogisticRegression()
+model_1.fit(X_train_A[['visits_per_month']], y_train_A)
+acc_1 = accuracy_score(y_test_A, model_1.predict(X_test_A[['visits_per_month']]))
+print(f"Accuracy with 1 feature: {acc_1*100:.1f}%")
+
+# 2 features = 80%
+model_2 = LogisticRegression()
+model_2.fit(X_train_A, y_train_A)
+acc_2 = accuracy_score(y_test_A, model_2.predict(X_test_A))
+print(f"Accuracy with 2 features: {acc_2*100:.1f}%")
+
+# ========= PART B: Shop Sales Regression (MAE 4.34k) =========
+df_shop = pd.read_csv('shop.csv')
+print(df_shop.head())
+
+X_B = df_shop[['temperature', 'is_weekend', 'is_promo']]
+y_B = df_shop['sales_FCFA']
+
+X_train_B, X_test_B, y_train_B, y_test_B = train_test_split(X_B, y_B, test_size=0.2, random_state=42)
+
+model_shop = LinearRegression()
+model_shop.fit(X_train_B, y_train_B)
+pred_B = model_shop.predict(X_test_B)
+
+mae_B = mean_absolute_error(y_test_B, pred_B)
+r2_B = r2_score(y_test_B, pred_B)
+print(f"Shop MAE: {mae_B:.2f} FCFA")
+print(f"Shop R2: {r2_B:.2f}")
+
+# ========= PART C: Bus Prediction =========
+df_bus = pd.read_csv('bus.csv')
+print(df_bus.head())
+
+X_C = df_bus[['hour', 'day_of_week', 'is_holiday']]
+y_C = df_bus['delay_minutes']
+
+X_train_C, X_test_C, y_train_C, y_test_C = train_test_split(X_C, y_C, test_size=0.2, random_state=42)
+
+model_bus = LinearRegression()
+model_bus.fit(X_train_C, y_train_C)
+mae_C = mean_absolute_error(y_test_C, model_bus.predict(X_test_C))
+print(f"Bus MAE: {mae_C:.2f} mins")
